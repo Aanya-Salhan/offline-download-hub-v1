@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Loading ─────────────────────────────────────────────────────────── */
+/* Fonts are bundled locally. The download-fonts script puts them in resources/fonts */
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../../../resources/fonts/DMSerifDisplay-Regular.woff2') format('woff2'),
+       url('../../../resources/fonts/DMSerifDisplay-Regular.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300;
+  src: url('../../../resources/fonts/DMSans-Light.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../../../resources/fonts/DMSans-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../../../resources/fonts/DMSans-Medium.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../../../resources/fonts/DMSans-SemiBold.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ─── Base Styles ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0f0f0f;
+  color: #f0ece4;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* ─── Utility classes ─────────────────────────────────────────────────────── */
+.font-heading {
+  font-family: 'DM Serif Display', Georgia, serif;
+}
+
+.text-accent {
+  color: #c8a96e;
+}
+
+.bg-surface {
+  background-color: #1a1a1a;
+}
+
+.bg-surface2 {
+  background-color: #222222;
+}
+
+.border-border {
+  border-color: #2a2a2a;
+}
+
+/* Article reader styles */
+.article-content {
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.8;
+  color: #f0ece4;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  color: #f0ece4;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.article-content h1 { font-size: 2rem; }
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+
+.article-content p {
+  margin-bottom: 1.25rem;
+}
+
+.article-content a {
+  color: #c8a96e;
+  text-decoration: underline;
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+
+.article-content blockquote {
+  border-left: 3px solid #c8a96e;
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  color: #8a8480;
+  font-style: italic;
+}
+
+.article-content code {
+  background: #222222;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.875em;
+  font-family: 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.article-content pre {
+  background: #222222;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.article-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.article-content ul, .article-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-content li {
+  margin-bottom: 0.4rem;
+}
+
+/* Highlight colours */
+.highlight-yellow { background-color: rgba(245, 200, 66, 0.35); border-radius: 2px; }
+.highlight-green  { background-color: rgba(82, 196, 110, 0.35); border-radius: 2px; }
+.highlight-blue   { background-color: rgba(92, 158, 224, 0.35); border-radius: 2px; }
+
+/* Transcript highlight */
+.transcript-active {
+  background-color: rgba(200, 169, 110, 0.2);
+  color: #c8a96e;
+}
+
+.transcript-highlight-yellow { background-color: rgba(245, 200, 66, 0.25); }
+.transcript-highlight-green  { background-color: rgba(82, 196, 110, 0.25); }
+.transcript-highlight-blue   { background-color: rgba(92, 158, 224, 0.25); }
+
+/* Smooth transitions */
+.transition-all {
+  transition: all 0.15s ease;
+}
+
+/* Video player */
+video::-webkit-media-controls {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Font size utilities for reader */
+.reader-sm { font-size: 14px; }
+.reader-md { font-size: 16px; }
+.reader-lg { font-size: 19px; }

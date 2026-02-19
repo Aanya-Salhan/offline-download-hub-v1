@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+*.db
+resources/yt-dlp.exe
+resources/fonts/*.woff2
+resources/fonts/*.woff
+resources/fonts/*.ttf
+.DS_Store
+*.log

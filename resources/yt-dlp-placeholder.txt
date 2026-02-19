@@ -1,0 +1,8 @@
+Place yt-dlp.exe in this directory.
+
+Download from: https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
+
+This binary is required for downloading YouTube videos and transcripts.
+It is not bundled in the repository due to its size (~10MB).
+
+After placing yt-dlp.exe here, the app will use it automatically.

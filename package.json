@@ -1,0 +1,58 @@
+{
+  "name": "deeplib",
+  "version": "1.0.0",
+  "description": "Offline Reading & Watching App",
+  "main": "main.js",
+  "scripts": {
+    "start": "concurrently \"npm run webpack:watch\" \"electron .\"",
+    "webpack": "webpack --mode production",
+    "webpack:watch": "webpack --mode development --watch",
+    "build": "npm run webpack && electron-builder",
+    "download-fonts": "node scripts/download-fonts.js"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "better-sqlite3": "^9.4.3",
+    "jsdom": "^24.0.0",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
+    "@babel/preset-react": "^7.23.3",
+    "autoprefixer": "^10.4.19",
+    "babel-loader": "^9.1.3",
+    "concurrently": "^8.2.2",
+    "css-loader": "^6.10.0",
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3",
+    "mini-css-extract-plugin": "^2.8.1",
+    "postcss": "^8.4.38",
+    "postcss-loader": "^8.1.1",
+    "style-loader": "^3.3.4",
+    "tailwindcss": "^3.4.1",
+    "webpack": "^5.90.3",
+    "webpack-cli": "^5.1.4"
+  },
+  "build": {
+    "appId": "com.deeplib.app",
+    "productName": "DeepLib",
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js",
+      "public/**/*",
+      "resources/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/yt-dlp.exe",
+        "to": "yt-dlp.exe"
+      }
+    ]
+  }
+}
